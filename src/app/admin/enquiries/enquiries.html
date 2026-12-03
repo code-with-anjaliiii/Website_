@@ -1,0 +1,38 @@
+
+<div class="content-card">
+
+  <h2>Customer Enquiries</h2>
+
+  <h4>Total Enquiries: {{ enquiries.length }}</h4>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Company</th>
+        <th>Budget</th>
+        <th>Interested</th>
+        <th>Message</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let enquiry of enquiries">
+        <td>{{ enquiry.name }}</td>
+        <td>{{ enquiry.phone }}</td>
+        <td>{{ enquiry.email }}</td>
+        <td>{{ enquiry.company }}</td>
+        <td>{{ enquiry.budget }}</td>
+        <td>{{ enquiry.interest }}</td>
+        <td>{{ enquiry.message }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="enquiries.length === 0">
+    No enquiries found.
+  </p>
+
+</div>

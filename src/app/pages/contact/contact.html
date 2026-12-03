@@ -1,0 +1,72 @@
+<div class="container">
+  <h2 class="heading">Contact Us</h2>
+
+  <form class="form" [formGroup]="myForm" (ngSubmit)="submitForm()">
+
+    <aside class="side-bar">
+      <div class="contact-form">
+        <p>
+          <strong>
+            Your vision deserves more than a form—connect, create, and code with Space Softech.
+          </strong>
+        </p>
+      </div>
+
+      <span class="country">Jaipur (🇮🇳)</span>
+
+      <div class="details">
+        <p><strong>{{ companyDetails.phone }}</strong></p>
+       <p><strong>{{ companyDetails.email }}</strong></p>
+        <p>
+    <strong>{{ companyDetails.address }}</strong>
+  </p>
+      </div>
+    </aside>
+
+    <label>Name</label>
+    <input type="text" formControlName="name" placeholder="Name*">
+    <div *ngIf="myForm.get('name')?.hasError('required') && myForm.get('name')?.touched">
+      Field is required...!
+    </div>
+
+    <label>Phone no:</label>
+    <input type="text" formControlName="phone" placeholder="Phone*">
+    <div *ngIf="myForm.get('phone')?.hasError('required') && myForm.get('phone')?.touched">
+      Field is required...!
+    </div>
+
+    <label>Email Address:</label>
+    <input type="email" formControlName="email" placeholder="Email*">
+    <div *ngIf="myForm.get('email')?.hasError('required')">
+      Field is required...!
+    </div>
+
+    <label>Company Name:</label>
+    <input type="text" formControlName="company" placeholder="Company name">
+
+    <label>Your Budget:</label>
+    <input type="text" formControlName="budget" placeholder="Your budget">
+
+    <label>Interested:</label>
+    <input type="text" formControlName="interest" placeholder="Interested in">
+
+  
+    <label>Message:</label>
+    <textarea formControlName="message" placeholder="Message"></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+  
+<div class="submitted-data" *ngIf="submitInfo">
+  <h2>Submitted Form Details</h2>
+
+  <p><strong>Name:</strong> {{ submitInfo.name }}</p>
+  <p><strong>Phone:</strong> {{ submitInfo.phone }}</p>
+  <p><strong>Email:</strong> {{ submitInfo.email }}</p>
+  <p><strong>Company:</strong> {{ submitInfo.company }}</p>
+  <p><strong>Budget:</strong> {{ submitInfo.budget }}</p>
+  <p><strong>Interested In:</strong> {{ submitInfo.interest }}</p>
+  <p><strong>Message:</strong> {{ submitInfo.message }}</p>
+</div>
+
+</div>

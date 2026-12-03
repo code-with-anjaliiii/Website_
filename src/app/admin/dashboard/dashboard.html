@@ -1,0 +1,65 @@
+<div class="welcome-banner">
+  <div class="welcome-text">
+    <h2>Welcome to Space Softtech 🎉</h2>
+    <p>Manage your website from one place.</p>
+  </div>
+
+  <div class="admin-profile">
+    <img
+      *ngIf="adminPhoto"
+      [src]="adminPhoto"
+      alt="Admin Profile"
+      class="admin-photo">
+
+    <h4 class="admin">{{ adminName }}</h4>
+  </div>
+</div>
+
+
+<div class="stats-grid">
+  <div class="stat-card blue">
+    <p>Total Users</p>
+    <h2>{{ totalUsers }}</h2>
+  </div>
+
+  <div class="stat-card purple">
+    <p>Total Services</p>
+    <h2>{{ totalServices }}</h2>
+  </div>
+
+  <div class="stat-card green">
+    <p>Total Projects</p>
+    <h2>{{ totalProjects }}</h2>
+  </div>
+
+  <div class="stat-card orange">
+    <p>Total Enquiries</p>
+    <h2>{{ totalEnquiries }}</h2>
+  </div>
+</div>
+
+<div class="content-card">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Recent Registered Users</h3>
+    <a routerLink="/admin/users" class="btn btn-primary">View All</a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ user.name || 'N/A' }}</td>
+        <td>{{ user.email || 'N/A' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="users.length === 0">No users found.</p>
+</div>

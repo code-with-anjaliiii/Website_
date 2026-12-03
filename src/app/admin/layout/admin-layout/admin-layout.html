@@ -1,0 +1,40 @@
+<div class="admin-wrapper">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <div>
+        <h2>SPACE SOFTECH</h2>
+        <span>ADMIN PANEL</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-menu">
+      <a routerLink="/admin/dashboard" routerLinkActive="active" class="menu-link">📊 Dashboard</a>
+      <a routerLink="/admin/users" routerLinkActive="active" class="menu-link">👥 Users</a>
+      <a routerLink="/admin/services" routerLinkActive="active" class="menu-link">⚙️ Services</a>
+      <a routerLink="/admin/projects" routerLinkActive="active" class="menu-link">📁 Projects</a>
+      <a routerLink="/admin/enquiries" routerLinkActive="active" class="menu-link">✉️ Enquiries</a>
+      <a routerLink="/admin/settings" routerLinkActive="active" class="menu-link">⚙️ Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <h4>{{ adminName }}</h4>
+      <p>Administrator</p>
+      <button class="btn btn-danger rounded" (click)="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <h2>Admin Dashboard</h2>
+      <p>Welcome back, {{ adminName }}!</p>
+    </header>
+
+    <!-- Saare dynamic child pages yahan load honge -->
+    <div class="page-body">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

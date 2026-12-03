@@ -1,0 +1,28 @@
+<div class="content-card">
+  <h3>Manage Users</h3>
+  <h5>Total Users: {{ users.length }}</h5>
+
+  <table class="table-striped table-bordered table-hover table-responsive">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users; let i = index">
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>
+          <button *ngIf="user.email !== loggedInEmail" class="rounded btn btn-danger" (click)="deleteUser(i)">
+            Delete
+          </button>
+          <span *ngIf="user.email === loggedInEmail" class="text-muted">Current Admin</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="users.length === 0">No users found.</p>
+</div>

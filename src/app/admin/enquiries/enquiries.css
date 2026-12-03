@@ -1,0 +1,106 @@
+/* Main Enquiries Container */
+.content-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+  margin-bottom: 25px;
+  border: 1px solid #eef0f5;
+}
+
+/* Heading */
+.content-card h3 {
+  font-size: 25px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 25px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid #f1f5f9;
+  position: relative;
+}
+
+/* Heading Underline */
+.content-card h3::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 75px;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #8b5cf6);
+  border-radius: 5px;
+}
+
+/* Enquiry Cards */
+.data-list {
+  position: relative;
+  background: linear-gradient(135deg, #f8faff, #ffffff);
+  border: 1px solid #e5eaf5;
+  border-left: 5px solid #6366f1;
+  padding: 22px 25px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  color: #334155;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+/* Hover Effect */
+.data-list:hover {
+  transform: translateY(-4px);
+  background: #f5f3ff;
+  border-left-color: #7c3aed;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.12);
+}
+
+/* Customer Name and Email */
+.data-list {
+  overflow-wrap: anywhere;
+}
+
+/* No Enquiries */
+.content-card > p {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 35px 15px;
+  text-align: center;
+  color: #64748b;
+  font-size: 15px;
+  margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .content-card {
+    padding: 22px;
+  }
+
+  .content-card h3 {
+    font-size: 22px;
+  }
+
+  .data-list {
+    padding: 18px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-card {
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  .content-card h3 {
+    font-size: 19px;
+  }
+
+  .data-list {
+    padding: 15px;
+    margin-bottom: 12px;
+  }
+}

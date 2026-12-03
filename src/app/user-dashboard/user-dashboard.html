@@ -1,0 +1,41 @@
+
+<div class="container mt-4">
+
+ <h2>Welcome, {{ userName }}!</h2>
+<p>{{ userEmail }}</p>
+
+<button class="btn btn-danger" (click)="logout()">
+  Logout
+</button>
+  <div class="row mt-4">
+
+    <div class="col-md-6 mb-3">
+      <div class="card p-4">
+        <h4>My Profile</h4>
+        <p>View your personal details.</p>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <div class="card p-4">
+        <h4>My Enquiries</h4>
+        <p>Check your submitted enquiries.</p>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <div class="card p-4">
+        <h4>Our Services</h4>
+        <p>Explore our company services.</p>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <div class="card p-4">
+        <h4>Account Settings</h4>
+        <p>Manage your account.</p>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,225 @@
+<div class="chart-container" id="report">
+
+    <!-- Dashboard Header -->
+    <div class="header">
+        <h2>Project Analytics</h2>
+
+        <button (click)="downloadPDF()">
+            Download PDF
+        </button>
+    </div>
+
+    <!-- Year Filter -->
+    <select class="select-option" [(ngModel)]="selectedYear" (change)="filterYear()">
+
+        <option value="">All Years</option>
+        <option value="2024">2024</option>
+        <option value="2025">2025</option>
+        <option value="2026">2026</option>
+        <option value="2027">2027</option>
+        <option value="2028">2028</option>
+        <option value="2029">2029</option>
+        <option value="2030">2030</option>
+
+    </select>
+
+    <!-- Project Count Cards -->
+    <div class="stats">
+
+        <div class="card">
+            <h2>{{ totalProjects }}</h2>
+            <p>Total Projects</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ activeProjects }}</h2>
+            <p>Active Projects</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ inactiveProjects }}</h2>
+            <p>Inactive Projects</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ onHoldProjects }}</h2>
+            <p>Hold Project Projects</p>
+        </div>
+    </div>
+
+    <!-- Category Wise Chart -->
+    <div class="chart-card category-card">
+        <div class="category-header">
+
+            <div>
+                <h3>Category Wise Tasks</h3>
+                <p>Category wise project distribution</p>
+            </div>
+
+            <div class="category-total">
+                <span>Total Projects :</span>
+                <strong>{{ totalProjects }}</strong>
+            </div>
+
+        </div>
+
+        <!-- Total Categories -->
+        <div class="category-summary">
+
+            <span class="category-dot"></span>
+
+            <span>Total Categories :</span>
+
+            <strong>{{ categoryLabels.length }}</strong>
+
+        </div>
+
+        <!-- Bar Chart -->
+        <div class="chart category-chart">
+
+            <canvas baseChart [type]="'bar'" [labels]="categoryLabels" [datasets]="[{
+                    data: categoryValues,
+                    label: 'Projects',
+                    backgroundColor: categoryColors,
+                    borderRadius: 6,
+                    barThickness: 22
+                }]" [options]="categoryChartOptions">
+            </canvas>
+
+        </div>
+
+        <!-- Category Details -->
+        <div class="category-details">
+
+            <h4>Category Details</h4>
+
+            <div class="category-row" *ngFor="let category of categoryLabels; let i = index">
+
+                <div class="category-name">
+
+                    <span class="category-dot" [style.background]="categoryColors[i % categoryColors.length]">
+                    </span>
+
+                    {{ category }}
+
+                </div>
+
+                <div class="category-count">
+                    {{ categoryValues[i] }} Projects
+                </div>
+
+            </div>
+
+            <p class="no-data" *ngIf="categoryLabels.length === 0">
+                No category data available.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Project Progress Overview -->
+    <div class="chart-card progress-card">
+
+        <h3>Project Progress Overview</h3>
+
+        <p class="subtitle">
+            Overall project completion and pending work
+        </p>
+
+        <!-- Completion Summary -->
+        <div class="progress-summary">
+
+            <div class="progress-box-1">
+                <h2>{{ completePercentage }}%</h2>
+                <p>Completed</p>
+            </div>
+
+            <div class="progress-box-2">
+                <h2>{{ pendingPercentage }}%</h2>
+                <p>Pending</p>
+            </div>
+
+            <div class="progress-box-3">
+                <h2>{{ onHoldProjects }}</h2>
+                <p>On Hold Projects</p>
+            </div>
+
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-heading">
+            <span>Overall Progress</span>
+            <strong>{{ completePercentage }}%</strong>
+        </div>
+
+        <div class="progress-bar">
+
+            <div class="progress-fill" [style.width.%]="completePercentage">
+            </div>
+
+        </div>
+
+        <!-- Doughnut Chart -->
+        <div class="chart progress-chart">
+
+            <canvas baseChart [type]="'doughnut'" [labels]="progressLabels" [datasets]="[{
+                    data: progressValues,
+                    backgroundColor: ['#22c55e', '#f59e0b'],
+                    hoverOffset: 5
+                }]" [options]="chartOptions">
+            </canvas>
+
+        </div>
+
+    </div>
+
+    <!-- Project Details Table -->
+    <div class="chart-card">
+
+        <h3>Project Details</h3>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Complete</th>
+                    <th>Pending</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let p of filteredProjects">
+
+                    <td>{{ p.name }}</td>
+
+                    <td>{{ p.category || 'Other' }}</td>
+
+                    <td>{{ p.date }}</td>
+
+                    <td>{{ p.status }}</td>
+
+                    <td>{{ p.complete }}%</td>
+
+                    <td>{{ p.pending }}%</td>
+
+                </tr>
+
+                <tr *ngIf="filteredProjects.length === 0">
+                    <td colspan="6" class="no-data">
+                        No projects available.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

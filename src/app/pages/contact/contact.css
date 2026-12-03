@@ -1,0 +1,133 @@
+
+.container {
+  background-color: rgb(51, 182, 234);
+  width: 100%;
+  max-width: 1200px;
+  min-height: 90vh;
+  margin: 30px auto;
+  padding: 35px;
+  box-sizing: border-box;
+  color: white;
+  border-radius: 12px;
+}
+
+.heading {
+  padding: 15px 0;
+  margin: 0 0 20px;
+  font-size: 32px;
+}
+
+/* Sidebar + Form layout */
+.form {
+  display: grid;
+  grid-template-columns: 0.85fr 1.5fr;
+  gap: 25px;
+  align-items: start;
+}
+
+/* Left sidebar */
+.side-bar {
+  grid-column: 1;
+  grid-row: 1 / span 20;
+  background-color: #12304a;
+  color: white;
+  padding: 25px;
+  border-radius: 10px;
+  min-height: 400px;
+  box-sizing: border-box;
+}
+
+.contact-form p {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.country {
+  display: block;
+  margin: 25px 0 15px;
+  color: #7dd3fc;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.details p {
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* Form fields: two columns */
+.form label {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: -18px;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: white;
+  color: #222;
+  font-size: 14px;
+  outline: none;
+}
+
+.form input:focus,
+.form textarea:focus {
+  border-color: #12304a;
+  box-shadow: 0 0 0 2px rgba(18, 48, 74, 0.15);
+}
+
+.form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Make fields use a two-column grid */
+.form > label,
+.form > input,
+.form > textarea {
+  grid-column: auto;
+}
+
+/* Submit button */
+.form button {
+  grid-column: 2;
+  width: 100%;
+  padding: 13px;
+  background-color: #12304a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form button:hover {
+  background-color: #0b2236;
+}
+
+/* Submitted details */
+.submitted-data {
+  background: white;
+  color: #222;
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.submitted-data h2 {
+  color: #12304a;
+}
+
+.submitted-data p {
+  margin: 12px 0;
+}
+

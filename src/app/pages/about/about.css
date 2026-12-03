@@ -1,0 +1,58 @@
+.hero-section-1 {
+  padding: 70px 7%;
+  background: #f5f8ff;
+  overflow: hidden;
+}
+
+.session-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  max-width: 1250px;
+  margin: auto;
+}
+
+.blue {
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1.2;
+  font-weight: 700;
+  color:  rgb(70, 148, 179);
+  margin-bottom: 24px;
+}
+
+.para {
+  font-size: 20px;
+  line-height: 1.8;
+  color: #64748b;
+  max-width: 550px;
+}
+
+.section-img {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.section-img img {
+  width: 140%;
+  max-width: 540px;
+  height: 400px;
+  object-fit: contain;
+  display: block;
+}
+
+/* second page */
+.hero-section-2{
+  margin: 80px;
+}
+.card img{
+ width: 70%;
+}
+.card-2{
+   margin: 50px;
+    width: 50%;
+    background-color: #f5f8ff;
+    padding: 20px;
+}

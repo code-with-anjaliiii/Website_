@@ -1,0 +1,142 @@
+.container {
+  max-width: 1200px;
+  min-height: 500px;
+  margin-top: 50px;
+  padding: 30px 15px;
+  background: linear-gradient(135deg, #dbeafe, #e0e7ff, #fce7f3);
+  border-radius: 20px;
+}
+
+h3 {
+  text-align: center;
+  color: #222;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 35px 0 20px;
+}
+form.form-control {
+  width: 90%;
+  max-width: 420px;
+  margin: 0 auto 40px;
+  padding: 30px;
+
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15) !important;
+  box-sizing: border-box;
+}
+
+form.form-control input.form-control {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+  transition: 0.3s;
+}
+
+form.form-control input.form-control:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+.form-label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #333;
+  font-size: 15px;
+  font-weight: 600;
+}
+.text-danger {
+  display: block;
+  margin-top: 5px;
+  color: #dc3545;
+  font-size: 13px;
+}
+.links {
+  margin: 18px 0;
+  font-size: 14px;
+}
+
+.links > a {
+  display: block;
+  text-align: right;
+  margin-bottom: 14px;
+}
+.links p {
+  text-align: center;
+  color: #555;
+  margin: 0;
+}
+.links a {
+  color: #0d6efd;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.links a:hover {
+  text-decoration: underline;
+}
+form.form-control button.btn-primary {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 8px;
+  background: #0d6efd;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.error {
+  color: red;
+  font-size: 13px;
+  display: block;
+  margin-top: 5px;
+}
+.first-form{
+  margin-top: 30px;
+}
+form.form-control button.btn-primary:hover {
+  background: #0b5ed7;
+  transform: translateY(-1px);
+}
+.submitted-data {
+  background: white;
+  color: #222;
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.submitted-data h2 {
+  color: #12304a;
+}
+
+.submitted-data p {
+  margin: 12px 0;
+}
+
+
+
+@media (max-width: 480px) {
+  h3 {
+    font-size: 24px;
+    margin-top: 25px;
+  }
+
+  form.form-control {
+    padding: 22px;
+  }
+}

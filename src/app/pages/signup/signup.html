@@ -1,0 +1,27 @@
+<div class="container">
+
+ <h3>Sign Up</h3>
+<form [formGroup]="signupForm" (ngSubmit)="submitForm()">
+   
+  <label class="form-label">Name:</label>
+  <input class="form-control" type="text" formControlName="name" placeholder="Your name">
+
+  <label  class="form-label">Email:</label>
+  <input class="form-control" type="email" formControlName="email" placeholder="Email">
+
+  <label  class="form-label">Password:</label>
+  <input class="form-control" type="password" formControlName="password" placeholder="Password">
+      <span class="error"
+  *ngIf="signupForm.get('password')?.hasError('minlength')">
+  Password must be at least 8 characters long!
+</span>
+
+  <label  class="form-label">Confirm Password:</label>
+  <input class="form-control" type="password" formControlName="confirmPassword" placeholder="Confirm password">
+
+  <button type="submit" class="btn btn-primary rounded shadow-sm" >Create Account</button>
+
+  <p>Already have an account? <a routerLink="/login">Login</a></p>
+</form>
+
+</div>

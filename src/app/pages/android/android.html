@@ -1,0 +1,46 @@
+
+
+
+<div class="container mt-5">
+    <div class="row align-items-start">
+
+        <div class="col-md-6">
+
+            <h1>{{ content.heading }}</h1>
+
+            <p>{{ content.description }}</p>
+
+            <h3>Features of Android</h3>
+
+            <ul>
+                <li *ngFor="let item of content.features">
+                    {{ item }}
+                </li>
+            </ul>
+
+            <h3>Our Android Development Services</h3>
+
+            <ul>
+                <li *ngFor="let item of content.services">
+                    {{ item }}
+                </li>
+            </ul>
+
+            <h3>Benefits of Android Development</h3>
+
+            <p>{{ content.Benefits}}</p>
+
+            <h3>Conclusion</h3>
+
+            <p>{{ content.conclusion }}</p>
+
+        </div>
+
+        <div class="col-md-6">
+            <img [src]="imgUrl"
+                 class="img-fluid rounded shadow first-img"
+                 alt="Angular Development">
+        </div>
+
+    </div>
+</div>

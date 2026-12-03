@@ -1,0 +1,160 @@
+<div class="projects-container">
+
+  <div class="page-header">
+    <div>
+      <h2>Projects Management</h2>
+      <p>Manage all your company projects here.</p>
+    </div>
+
+    <button class="add-btn" (click)="openAddForm()">
+      + Add Project
+    </button>
+  </div>
+
+  <div class="project-status">
+    <div class="stat-card">
+      <h3>{{ projects.length }}</h3>
+      <p>Total Projects</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>{{ projects.filter(p => p.status === 'Active').length }}</h3>
+      <p>Active Projects</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>{{ projects.filter(p => p.status === 'Inactive').length }}</h3>
+      <p>Inactive Projects</p>
+    </div>
+  </div>
+
+  <div class="table-card">
+
+    <div class="table-header">
+      <h3>All Projects</h3>
+
+      <input type="text" placeholder="Search project..." [(ngModel)]="searchText">
+
+      <button class="view-btn" (click)="openChart()">
+        View All Projects Chart
+      </button>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Project Name</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Complete (%)</th>
+            <th>Pending (%)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of filteredProjects">
+            <td>
+              <img [src]="item.image || 'assets/no-image.png'" class="project-image" alt="Project" />
+            </td>
+
+            <td>{{ item.name }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.date }}</td>
+
+            <td>
+              <span class="status" [class.active]="item.status === 'Active'"
+                [class.inactive]="item.status === 'Inactive'">
+                {{ item.status }}
+              </span>
+
+            </td>
+            <td>{{item.complete}}%</td>
+            <td>{{item.pending}}%</td>
+
+
+
+            <td>
+              <button class="edit-btn" (click)="editProject(item)">
+                Edit
+              </button>
+            </td>
+            <td> <button class="delete-btn" (click)="deleteProject(item.id)">
+                Delete
+              </button></td>
+
+          </tr>
+
+          <tr *ngIf="filteredProjects.length === 0">
+            <td colspan="6" class="empty">
+              No projects found!
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal -->
+
+  <div class="modal-overlay" *ngIf="showForm">
+
+    <div class="modal-box">
+
+      <div class="modal-header">
+        <h3>{{ isEdit ? 'Edit Project' : 'Add New Project' }}</h3>
+
+        <button (click)="closeForm()">✕</button>
+      </div>
+
+      <form (ngSubmit)="isEdit ? updateProject() : addProject()">
+
+        <label>Project Name</label>
+        <input type="text" name="name" [(ngModel)]="project.name" required>
+
+        <label>Category</label>
+        <input type="text" name="category" [(ngModel)]="project.category" required>
+
+        <label>Date</label>
+        <input type="date" name="date" [(ngModel)]="project.date" required>
+
+        <label>Project Image URL</label>
+        <input type="text" name="image" [(ngModel)]="project.image">
+
+        <label>Description</label>
+        <textarea name="description" [(ngModel)]="project.description" required></textarea>
+
+        <label>Project Status</label>
+       <select name="status" [(ngModel)]="project.status">
+    <option value="Active">Active</option>
+    <option value="On Hold">On Hold</option>
+    <option value="Inactive">Inactive</option>
+    <option value="Completed">Completed</option>
+</select>
+
+        <label>Project Complete (%)</label>
+        <input type="number" name="complete" [(ngModel)]="project.complete" min="0" max="100"
+          (ngModelChange)="project.pending = 100 - (+$event || 0) ">
+
+        <label>Project Pending (%)</label>
+        <input type="number" name="pending" [(ngModel)]="project.pending" readonly>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" (click)="closeForm()">
+            Cancel
+          </button>
+
+          <button type="submit" class="save-btn">
+            {{ isEdit ? 'Update Project' : 'Save Project' }}
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>

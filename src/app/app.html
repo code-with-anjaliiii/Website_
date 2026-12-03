@@ -1,0 +1,83 @@
+<header>
+    <nav class="navbar" *ngIf="!isAdminRoute() && !isSignUp() && !isForgot()">
+        <img height="80px" [src]="imgUrl" alt="logo">
+        <ul>
+            <li><a routerLink="/home">Home</a></li>
+            <li><a routerLink="/about">About</a></li>
+            <li><a routerLink="/contact">Contact</a></li>
+            <li class="nav-item services-menu">
+                <a class="nav-link" routerLink="/services">
+                    Services
+                </a>
+
+
+                <div class="services-dropdown">
+                    <div>
+                        <h3>Web Development</h3>
+                        <a routerLink="/web-development">Website Development</a>
+                        <a routerLink="/angular">Angular</a>
+                        <a routerLink="/ecommerce">E-commerce</a>
+                    </div>
+
+                    <div>
+                        <h3>App Development</h3>
+                        <a routerLink="/android">Android App</a>
+                        <a routerLink="/ios">iOS App</a>
+                        <a routerLink="/flutter">Flutter</a>
+                    </div>
+
+                    <div>
+                        <h3>Software solutions</h3>
+                        <a routerLink="/seo">SEO</a>
+                        <a routerLink="/social-media">Social Media</a>
+                        <a routerLink="/google-ads">Google Ads</a>
+                    </div>
+                </div>
+            </li>
+
+            <li>
+                <a routerLink="/login" class="btn btn-primary rounded shadow-sm">
+                    Log in
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+
+
+
+<!-- Component -->
+<router-outlet></router-outlet>
+
+
+<!-- Footer page -->
+<footer class="footer" *ngIf="!isAdminRoute() && !isSignUp() && !isForgot()">
+    <div class="footer-col">
+        <img height="50px" [src]="imgUrl" alt="logo"><br>
+
+
+        <p><strong>
+                Beyond the algorithm: We craft intelligent software that evolves with your ambitions.
+            </strong>
+
+        </p>
+    </div>
+
+    <div class="footer-col">
+        <h3>Links</h3>
+        <ul>
+            <li><a routerLink="/home">Home</a></li>
+            <li><a routerLink="/about">About</a></li>
+            <li><a routerLink="/contact">Contact</a></li>
+            <li><a routerLink="/services">Service</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-col">
+        <h3>Details</h3>
+        <p><strong>Mob: +91756-817-2703</strong></p>
+        <p><strong>Email: spacesoftech@gmail.com</strong></p>
+        <p><strong>Address: 49,F1,Lions Colony,Near Ram Mandir,jaipur, rajasthan, 302009</strong></p>
+    </div>
+</footer>

@@ -1,0 +1,293 @@
+
+/* Dashboard Background */
+:host {
+  display: block;
+}
+
+.dashboard-container {
+  padding: 22px;
+  background: #f5f7fc;
+  min-height: 100vh;
+}
+
+/* Welcome Banner */
+.welcome-banner {
+  width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(120deg, #1e40af, #2563eb, #4f46e5);
+  color: white;
+  padding: 32px;
+  border-radius: 16px;
+  margin-bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.16);
+}
+
+.welcome-banner h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.welcome-banner p {
+  font-size: 14px;
+  margin: 0;
+  color: #dbeafe;
+}
+
+/* Admin Profile */
+.admin-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.admin-photo {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.admin-profile h4 {
+  margin: 0;
+  font-size: 14px;
+  color: white;
+  background: rgba(255,255,255,0.18);
+  padding: 7px 20px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+/* Statistics Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  padding: 25px;
+  border-radius: 15px;
+  background: #ffffff;
+  border: 1px solid #edf0f7;
+  box-shadow: 0 4px 15px rgba(15,23,42,0.035);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(15,23,42,0.08);
+}
+
+.stat-card p {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 13px;
+  font-weight: 600;
+}
+
+.stat-card h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Blue Card */
+.stat-card.blue {
+  border-left: 4px solid #3b82f6;
+}
+
+.stat-card.blue h2 {
+  color: #2563eb;
+}
+
+/* Purple Card */
+.stat-card.purple {
+  border-left: 4px solid #8b5cf6;
+}
+
+.stat-card.purple h2 {
+  color: #7c3aed;
+}
+
+/* Green Card */
+.stat-card.green {
+  border-left: 4px solid #10b981;
+}
+
+.stat-card.green h2 {
+  color: #059669;
+}
+
+/* Orange Card */
+.stat-card.orange {
+  border-left: 4px solid #f59e0b;
+}
+
+.stat-card.orange h2 {
+  color: #d97706;
+}
+
+/* Content Card */
+.content-card {
+  background: #ffffff;
+  padding: 26px;
+  border-radius: 15px;
+  border: 1px solid #edf0f7;
+  box-shadow: 0 4px 15px rgba(15,23,42,0.035);
+  overflow-x: auto;
+}
+
+.content-card h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 20px;
+}
+
+/* View All Button */
+.content-card .btn-primary {
+  background: #2563eb;
+  border: none;
+  padding: 10px 19px;
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.content-card .btn-primary:hover {
+  background: #1d4ed8;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.2);
+}
+
+/* Users Table */
+.content-card table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 450px;
+}
+
+.content-card table th {
+  background: #f8fafc;
+  color: #64748b;
+  padding: 15px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.content-card table td {
+  padding: 16px 15px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #475569;
+  font-size: 14px;
+}
+
+.content-card table tbody tr {
+  transition: background 0.2s;
+}
+
+.content-card table tbody tr:hover {
+  background: #f8faff;
+}
+
+/* No Users Message */
+.content-card > p {
+  color: #94a3b8;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 15px;
+  }
+
+  .welcome-banner {
+    padding: 24px;
+  }
+
+  .welcome-banner h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 576px) {
+  .welcome-banner {
+    padding: 20px;
+    gap: 12px;
+  }
+
+  .welcome-banner h2 {
+    font-size: 18px;
+  }
+
+  .welcome-banner p {
+    font-size: 12px;
+  }
+
+  .admin-photo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .admin-profile h4 {
+    font-size: 12px;
+    padding: 5px 14px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 17px;
+  }
+
+  .stat-card h2 {
+    font-size: 25px;
+  }
+
+  .stat-card p {
+    font-size: 12px;
+  }
+
+  .content-card {
+    padding: 16px;
+  }
+
+  .content-card h3 {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

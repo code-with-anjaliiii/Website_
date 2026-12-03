@@ -1,0 +1,128 @@
+<!-- 
+<div class="container mt-5">
+    <div class="row align-items-start">
+
+        <div class="col-md-6">
+            <h1>iOS Development</h1>
+
+            <p>
+                iOS is a mobile operating system developed by Apple Inc.
+                for its devices, especially the iPhone. It is known for
+                its smooth performance, advanced security, attractive
+                user interface, and excellent user experience.
+
+                iOS application development involves creating mobile
+                applications using technologies such as Swift, SwiftUI,
+                and UIKit. These applications help businesses connect
+                with customers through modern and user-friendly solutions.
+            </p>
+
+            <h3></h3>
+
+            <ol>
+                <li><strong>User Interface:</strong> Provides a simple, attractive, and easy-to-use interface.</li>
+                <li><strong>High-Level Security:</strong> Offers security features to protect user data.</li>
+                <li><strong>Smooth Performance:</strong> Provides fast and reliable application performance.</li>
+                <li><strong>Face ID and Touch ID:</strong> Supports secure biometric authentication.</li>
+                <li><strong>Siri Assistant:</strong> Allows users to perform tasks using voice commands.</li>
+                <li><strong>App Store Support:</strong> Provides access to thousands of applications.</li>
+                <li><strong>Apple Ecosystem Integration:</strong> Synchronizes data across supported Apple devices.</li>
+                <li><strong>Regular Updates:</strong> Provides new features and security improvements.</li>
+                <li><strong>Privacy Protection:</strong> Gives users control over app permissions and personal information.</li>
+                <li><strong>Multitasking Support:</strong> Supports efficient task management.</li>
+            </ol>
+
+            <h3></h3>
+
+            <ul>
+                <li>Custom iOS App Development</li>
+                <li>iPhone Application Development</li>
+                <li>iPad Application Development</li>
+                <li>UI/UX Design</li>
+                <li>App Testing and Debugging</li>
+                <li>App Maintenance and Support</li>
+            </ul>
+
+            <h3>/h3>
+
+            <ul>
+                <li>High Security and Privacy</li>
+                <li>Excellent User Experience</li>
+                <li>Smooth Application Performance</li>
+                <li>Strong Apple Ecosystem Integration</li>
+                <li>Access to a Large App Store Audience</li>
+            </ul>
+
+            <h3>Conclusion</h3>
+
+            <p>
+                iOS development helps businesses create secure,
+                reliable, and user-friendly mobile applications.
+                It provides opportunities to improve customer
+                engagement, strengthen brand presence, and grow
+                business digitally.
+            </p>
+        </div>
+
+        <div class="col-md-6">
+            <img [src]="imgUrl"
+                 class="img-fluid rounded shadow w-100 mb-4"
+                 alt="iOS Development">
+
+            <img [src]="imgUrl2"
+                 class="img-fluid rounded shadow w-100"
+                 alt="Features of iOS">
+        </div>
+
+    </div>
+</div> -->
+
+
+<div class="container mt-5">
+  <div class="row align-items-start">
+
+    <div class="col-md-6">
+
+      <h1>{{ content.heading }}</h1>
+
+      <p>{{ content.description }}</p>
+
+      <h3>Features of iOS</h3>
+
+      <ul>
+        <li *ngFor="let item of content.features">
+          {{ item }}
+        </li>
+      </ul>
+
+      <h3>Our iOS Development Services</h3>
+
+      <ul>
+        <li *ngFor="let item of content.services">
+          {{ item }}
+        </li>
+      </ul>
+
+      <h3>Benefits of iOS Development</h3>
+
+      <ul>
+        <li *ngFor="let item of content.benefits">
+          {{ item }}
+        </li>
+      </ul>
+      
+
+      <h3>Conclusion</h3>
+      <p>{{ content.conclusion }}</p>
+
+    </div>
+
+    <div class="col-md-6">
+      <img [src]="imgUrl"
+           class="img-fluid rounded shadow first-img"
+           alt="Web Development">
+    </div>
+
+  </div>
+</div>
+

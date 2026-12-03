@@ -1,0 +1,68 @@
+
+<div class="container">
+
+  <form
+    class="form-control shadow first-form"
+    [formGroup]="loginForm"
+    (ngSubmit)="submitForm()">
+
+    <h3>Login Form</h3>
+
+    <div>
+      <label class="form-label">Email:</label>
+
+      <input
+        class="form-control"
+        type="email"
+        formControlName="email"
+        placeholder="Email">
+
+      <div class="text-danger"
+        *ngIf="loginForm.get('email')?.hasError('required') && loginForm.get('email')?.touched">
+        Field is required!
+      </div>
+
+      <div class="text-danger"
+        *ngIf="loginForm.get('email')?.hasError('email')">
+        Please enter valid email!
+      </div>
+
+      <label class="form-label">Password:</label>
+
+      <input
+        class="form-control"
+        type="password"
+        formControlName="password"
+        placeholder="Password">
+
+        <span class="error"
+  *ngIf="loginForm.get('password')?.hasError('minlength')">
+  Password must be at least 8 characters long!
+</span>
+
+
+
+      <div class="links">
+
+        <a routerLink="/forgot-password">
+          Forgot Password?
+        </a>
+
+        <p>
+          Don't have an account?
+          <a routerLink="/signup">Sign up</a>
+        </p>
+
+      </div>
+
+      <button
+        class="btn btn-primary rounded shadow-sm"
+        type="submit">
+        Login
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

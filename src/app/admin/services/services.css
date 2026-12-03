@@ -1,0 +1,95 @@
+
+.content-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.content-card h3 {
+  font-size: 25px;
+  font-weight: 700;
+  color: #263248;
+  margin-bottom: 15px;
+}
+
+.content-card h5 {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.data-list {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 20px;
+}
+
+.data-list h4 {
+  font-size: 19px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 15px;
+}
+
+.data-list ul {
+  list-style: none;
+  padding-left: 15px;
+  margin-top: 15px;
+}
+
+.data-list li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+}
+
+.data-list li a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+  flex: 1;
+}
+
+.data-list li a:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.btn {
+  margin: 3px;
+}
+
+.btn-primary {
+  background: #2563eb;
+}
+
+.btn-success {
+  background: #16a34a;
+}
+
+.btn-warning {
+  background: #f59e0b;
+  color: white;
+}
+
+.btn-danger {
+  background: #dc2626;
+}
+
+@media (max-width: 600px) {
+  .content-card {
+    padding: 15px;
+  }
+
+  .data-list li {
+    align-items: flex-start;
+  }
+}

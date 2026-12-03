@@ -1,0 +1,162 @@
+<!-- 
+<div class="container mb-5">
+    <div class="row align-items-start">
+
+        <div class="col-md-6">
+
+            <h1>Social Media Marketing (SMM)</h1>
+
+            <p>
+                Social Media Marketing is a digital marketing strategy
+                that helps businesses promote their products and services
+                through social media platforms such as Instagram, Facebook,
+                LinkedIn, YouTube, and X.
+
+                It helps businesses connect with their target audience,
+                increase brand awareness, attract potential customers,
+                and build a strong online presence.
+            </p>
+
+            <h3>Types of Social Media Platforms</h3>
+
+            <ul>
+                <li><strong>Social Networking Sites:</strong> Facebook, LinkedIn.</li>
+                <li><strong>Photo and Video Sharing:</strong> Instagram, Snapchat.</li>
+                <li><strong>Video Sharing Platforms:</strong> YouTube, TikTok.</li>
+                <li><strong>Messaging Applications:</strong> WhatsApp, Telegram.</li>
+                <li><strong>Microblogging Platforms:</strong> X (Twitter).</li>
+            </ul>
+
+            <h3></h3>
+
+            <ul>
+                <li>Social Media Account Management</li>
+                <li>Content Creation and Designing</li>
+                <li>Social Media Advertising</li>
+                <li>Instagram and Facebook Marketing</li>
+                <li>Brand Promotion</li>
+                <li>Audience Engagement</li>
+                <li>Social Media Performance Analysis</li>
+                <li>Marketing Campaign Management</li>
+            </ul>
+
+            <h3></h3>
+
+            <ul>
+                <li>
+                    <strong>Brand Awareness:</strong>
+                    Helps businesses increase their brand visibility.
+                </li>
+
+                <li>
+                    <strong>Customer Engagement:</strong>
+                    Builds relationships with potential customers.
+                </li>
+
+                <li>
+                    <strong>Business Promotion:</strong>
+                    Helps promote products and services online.
+                </li>
+
+                <li>
+                    <strong>Website Traffic:</strong>
+                    Drives visitors to business websites.
+                </li>
+
+                <li>
+                    <strong>Lead Generation:</strong>
+                    Helps businesses connect with interested customers.
+                </li>
+
+                <li>
+                    <strong>Business Growth:</strong>
+                    Supports online marketing and business development.
+                </li>
+            </ul>
+
+            <h3></h3>
+
+            <ul>
+                <li>Global Audience Reach</li>
+                <li>Cost-Effective Promotion</li>
+                <li>Better Customer Interaction</li>
+                <li>Increased Brand Recognition</li>
+                <li>Measurable Marketing Results</li>
+            </ul>
+
+            <h3>Conclusion</h3>
+            <p>
+                Social Media Marketing plays an important role in modern
+                digital marketing. It helps businesses increase brand
+                awareness, connect with their target audience, promote
+                products and services, and generate potential leads.
+                A well-planned social media strategy supports long-term
+                business growth.
+            </p>
+        </div>
+
+        <div class="col-md-6">
+            <img [src]="imgUrl"
+                 class="img-fluid rounded shadow w-100 first-img"
+                 alt="Social Media Marketing">
+        </div>
+
+    </div>
+</div> -->
+
+
+<div class="container mt-5">
+  <div class="row align-items-start">
+
+    <div class="col-md-6">
+
+      <h1>{{ content.heading }}</h1>
+
+      <p>{{ content.description }}</p>
+
+      <h3>Types of Social Media Platforms</h3>
+
+      <ul>
+        <li *ngFor="let item of content.types">
+          {{ item }}
+        </li>
+      </ul>
+
+      <h3>Our Social Media Marketing Services</h3>
+
+      <ul>
+        <li *ngFor="let item of content. services">
+          {{ item }}
+        </li>
+      </ul>
+
+      <h3>Importance of Social Media Marketing</h3>
+
+      <ul>
+        <li *ngFor="let item of content. importance">
+          {{ item }}
+        </li>
+      </ul>
+
+       <h3>Advantages of Social Media Marketing</h3>
+
+      <ul>
+        <li *ngFor="let item of content.advantages">
+          {{ item }}
+        </li>
+      </ul>
+
+      <h3>Conclusion</h3>
+
+      <p>{{ content.conclusion }}</p>
+
+    </div>
+
+    <div class="col-md-6">
+      <img [src]="imgUrl"
+           class="img-fluid rounded shadow first-img"
+           alt="Web Development">
+    </div>
+
+  </div>
+</div>

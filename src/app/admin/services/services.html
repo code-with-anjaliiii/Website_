@@ -1,0 +1,177 @@
+<div class="content-card">
+  <h3 class="text-center">Manage Services</h3>
+  <h5 class="text-center">
+    Total Services: {{ services.length }}
+  </h5>
+
+  <button type="button" class="btn btn-primary mb-3" (click)="addService()">
+    + Add Service
+  </button>
+
+  <!-- Services List -->
+  <div *ngFor="let service of services; let i = index"
+       class="data-list">
+    <h4>{{ service.name }}</h4>
+
+    <button type="button" class="btn btn-warning btn-sm" (click)="editService(service)">
+      Edit Service
+    </button>
+
+    <button type="button" class="btn btn-danger btn-sm" (click)="deleteService(i)">
+      Delete Service
+    </button>
+
+    <button type="button" class="btn btn-success btn-sm" (click)="addSubService(service)">
+      + Add Topic
+    </button>
+
+    <!-- Sub Services -->
+    <ul>
+      <li *ngFor="let sub of service.subServices; let j = index">
+        <a [routerLink]="sub.link">
+          {{ sub.name }}
+        </a>
+
+        <button type="button" class="btn btn-info btn-sm" (click)="openContentEditor(sub)">
+          Edit Content
+        </button>
+
+        <button type="button" class="btn btn-warning btn-sm" (click)="editSubService(service, sub)">
+          Edit
+        </button>
+
+        <button type="button" class="btn btn-danger btn-sm" (click)="deleteSubService(service, j)">
+          Delete
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <p *ngIf="services.length === 0">
+    No services found.
+  </p>
+</div>
+
+
+<!-- Content Editor -->
+<div class="content-card mt-4" *ngIf="selectedContent">
+  <h3>Edit {{ selectedTitle }} Content</h3>
+  <hr>
+
+  <label>Heading</label>
+  <input type="text" class="form-control mb-3"
+         [(ngModel)]="selectedContent.heading">
+
+  <label>Description</label>
+  <textarea class="form-control mb-3" rows="5"
+            [(ngModel)]="selectedContent.description">
+  </textarea>
+
+  <!-- Services -->
+  <div *ngIf="selectedContent.services">
+    <h4>Services</h4>
+    <button type="button" class="btn btn-success btn-sm mb-2" (click)="addPoint('services')">
+      + Add Service
+    </button>
+
+    <ul>
+      <li *ngFor="let item of selectedContent.services; let i = index">
+        {{ item }}
+
+        <button type="button" class="btn btn-warning btn-sm" (click)="editPoint('services', i)">
+          Edit
+        </button>
+
+        <button type="button" class="btn btn-danger btn-sm" (click)="deletePoint('services', i)">
+          Delete
+        </button>
+      </li>
+    </ul>
+  </div>
+
+<!-- Types -->
+<div *ngIf="selectedContent.types">
+  <h4>Types</h4>
+
+  <button type="button" class="btn btn-success btn-sm mb-2" (click)="addPoint('types')">
+    + Add Type
+  </button>
+  <ul>
+    <li *ngFor="let item of selectedContent.types; let i = index">
+      {{ item }}
+
+      <button type="button" class="btn btn-warning btn-sm" (click)="editPoint('types', i)">
+        Edit
+      </button>
+
+      <button type="button" class="btn btn-danger btn-sm" (click)="deletePoint('types', i)">
+        Delete
+      </button>
+    </li>
+  </ul>
+</div>
+
+  <!-- Features -->
+  <div *ngIf="selectedContent.features">
+    <h4>Features</h4>
+
+    <button type="button" class="btn btn-success btn-sm mb-2" (click)="addPoint('features')">
+      + Add Feature
+    </button>
+
+    <ul>
+      <li *ngFor="let item of selectedContent.features; let i = index">
+        {{ item }}
+
+        <button type="button" class="btn btn-warning btn-sm" (click)="editPoint('features', i)">
+          Edit
+        </button>
+
+        <button type="button" class="btn btn-danger btn-sm" (click)="deletePoint('features', i)">
+          Delete
+        </button>
+      </li>
+    </ul>
+  </div>
+
+
+  <!-- Benefits -->
+  <div *ngIf="selectedContent.benefits">
+    <h4>Benefits</h4>
+
+    <button type="button" class="btn btn-success btn-sm mb-2" (click)="addPoint('benefits')">
+      + Add Benefit
+    </button>
+
+    <ul>
+      <li *ngFor="let item of selectedContent.benefits; let i = index">
+        {{ item }}
+
+        <button type="button" class="btn btn-warning btn-sm" (click)="editPoint('benefits', i)">
+          Edit
+        </button>
+
+        <button type="button" class="btn btn-danger btn-sm" (click)="deletePoint('benefits', i)">
+          Delete
+        </button>
+      </li>
+    </ul>
+  </div>
+
+
+  <label>Conclusion</label>
+  <textarea class="form-control mb-3" rows="4" [(ngModel)]="selectedContent.conclusion">
+  </textarea>
+
+
+  <label>Image URL</label>
+  <input type="text" class="form-control mb-3" [(ngModel)]="selectedContent.imgUrl">
+
+  <button type="button" class="btn btn-primary" (click)="savePageContent()">
+    Save Changes
+  </button>
+
+  <button type="button" class="btn btn-secondary ms-2" (click)="closeEditor()">
+    Close
+  </button>
+</div>
