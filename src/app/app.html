@@ -1,5 +1,5 @@
 <header>
-    <nav class="navbar" *ngIf="!isAdminRoute() && !isSignUp() && !isForgot()">
+    <nav class="navbar" *ngIf="!isAdminRoute() && !isUserRoute()">
         <img height="80px" [src]="imgUrl" alt="logo">
         <ul>
             <li><a routerLink="/home">Home</a></li>
@@ -52,7 +52,7 @@
 
 
 <!-- Footer page -->
-<footer class="footer" *ngIf="!isAdminRoute() && !isSignUp() && !isForgot()">
+<footer class="footer" *ngIf="!isAdminRoute() && ! isUserRoute()">
     <div class="footer-col">
         <img height="50px" [src]="imgUrl" alt="logo"><br>
 

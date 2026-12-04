@@ -10,6 +10,6 @@ export const authGuard: CanActivateFn = () => {
   if (user) {
     return true;
   }
-
+  //createUrl kis route pr redirect krna h
   return router.createUrlTree(['/home']);
 };

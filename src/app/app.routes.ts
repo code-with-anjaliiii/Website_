@@ -19,7 +19,11 @@ import { Seo } from './pages/seo/seo';
 import { GoogleAds } from './pages/google-ads/google-ads';
 import { SocialMedia } from './pages/social-media/social-media';
 //for user
-import { UserDashboard } from './user-dashboard/user-dashboard';
+import { Layout } from './user/layout/layout';
+import { Dashboard } from './user/dashboard/dashboard';
+import { MyEnquiries } from './user/my-enquiries/my-enquiries';
+import { MyProject } from './user/my-project/my-project';
+import { MyProfile } from './user/my-profile/my-profile';
 
 // Admin Components
 import { DashboardComponent } from './admin/dashboard/dashboard';
@@ -31,6 +35,7 @@ import { SettingsComponent } from './admin/settings/settings';
 import { AdminLayoutComponent } from './admin/layout/admin-layout/admin-layout';
 import { ChartBuilder } from './chart-builder/chart-builder';
 import { userGuardGuard } from './guards/user-guard-guard';
+import { UserDashboard } from './user-dashboard/user-dashboard';
 // import { AdminGuard } from './admin-guard';
 
 export const routes: Routes = [
@@ -44,11 +49,7 @@ export const routes: Routes = [
   { path: 'login', component: Login },
   { path: 'signup', component: Signup },
   { path: 'forgot-password', component: ForgotPassword },
-{
-  path: 'user-dashboard',
-  component: UserDashboard,
-  canActivate: [userGuardGuard]
-},
+
   { path: 'web-development', component: WebDevelopment },
   { path: 'angular', component: Angular },
   { path: 'ecommerce', component: Ecommerce },
@@ -60,7 +61,6 @@ export const routes: Routes = [
   { path: 'seo', component: Seo },
 
   // Admin Panel Routes
-  
     {
   path: 'admin',
   component: AdminLayoutComponent,
@@ -79,5 +79,20 @@ export const routes: Routes = [
       { path: 'settings', component: SettingsComponent },
       {path: 'chart-builder', component: ChartBuilder}
     ]
-  }
+  },
+  //user routes
+  {
+  path: 'user',
+  component: Layout,
+  canActivate: [userGuardGuard],
+
+  children: [
+    { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+
+    { path: 'dashboard', component: Dashboard},
+    { path: 'enquiries', component: MyEnquiries },
+    { path: 'projects', component: MyProject },
+    { path: 'profile', component: MyProfile }
+  ]
+}
 ];

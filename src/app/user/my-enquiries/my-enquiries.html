@@ -1,0 +1,72 @@
+<div class="container-fluid">
+  <h2 class="heading">Enquiries</h2>
+
+  <div class="col-12 col-lg-10">
+ <form class="form" [formGroup]="myForm" (ngSubmit)="submitEnquiry() ">
+
+    <div class="col-md-6">
+         <label class="form-label">Name</label>
+    <input type="text" formControlName="name" placeholder="Name*" readonly>
+    <div *ngIf="myForm.get('name')?.hasError('required') && myForm.get('name')?.touched">
+      Field is required...!
+    </div>
+    </div>
+   
+<div class="col-md-6">
+ <label class="form-label">Phone no:</label>
+    <input type="tel" formControlName="phone" placeholder="Phone*">
+    <div *ngIf="myForm.get('phone')?.hasError('required') && myForm.get('phone')?.touched">
+      Field is required...!
+    </div>
+</div>
+   
+<div class="col-md-6">
+  <label class="form-label">Email Address:</label>
+    <input type="email" formControlName="email" placeholder="Email*" readonly>
+    <div *ngIf="myForm.get('email')?.hasError('required') && myForm.get('email')?.touched">
+      Field is required...!
+    </div>
+</div>
+  
+
+<div class="col-md-6">
+ <label class="form-label">Company Name:</label>
+    <input type="text" formControlName="company" placeholder="Company name">
+     <div *ngIf="myForm.get('company')?.hasError('required') && myForm.get('company')?.touched">
+      Field is required...!
+    </div>
+</div>
+   
+<div class="col-md-6">
+<label class="form-label">Your Budget:</label>
+    <input type="text" formControlName="budget" placeholder="Your budget">
+     <div *ngIf="myForm.get('budget')?.hasError('required') && myForm.get('budget')?.touched">
+      Field is required...!
+    </div>
+</div>
+    
+<div class="col-md-6">
+  <label class="form-label">Interested:</label>
+    <input type="text" formControlName="interest" placeholder="Interested in">
+     <div *ngIf="myForm.get('interest')?.hasError('required') && myForm.get('interest')?.touched">
+      Field is required...!
+    </div>
+</div>
+  
+
+  <div class="col-md-6">
+ <label class="form-label">Message:</label>
+    <textarea formControlName="message" placeholder="Message"></textarea>
+     <div *ngIf="myForm.get('message')?.hasError('required') && myForm.get('message')?.touched">
+      Field is required...!
+    </div>
+  </div>
+   
+<div class="col-md-6">
+ <button type="submit" class="btn btn-success">Submit</button>
+</div>
+   
+  </form>
+  </div>
+ 
+</div>

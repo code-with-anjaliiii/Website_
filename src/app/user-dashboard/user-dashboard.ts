@@ -15,7 +15,7 @@ export class UserDashboard implements OnInit {
 
   userName = '';
   userEmail = '';
-  showProfile = false;
+
 
   constructor(private router: Router) { }
 

@@ -13,7 +13,6 @@ import { AuthService } from '../../auth-service';
 })
 
 export class Login {
-
   constructor(
     private auth: AuthService,
     private router: Router
@@ -64,7 +63,7 @@ export class Login {
       if (result.role === 'admin') {
         this.router.navigate(['/admin/dashboard']);
       } else {
-        this.router.navigate(['/user-dashboard']);
+        this.router.navigate(['/user/dashboard']);
       }
 
     } else {

@@ -10,8 +10,8 @@ import { Router } from '@angular/router';
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-  export class App implements OnInit {
-    constructor(public router: Router){}
+export class App implements OnInit {
+  constructor(public router: Router) { }
   imgUrl: string = "https://spacesoftech.com/assets/images/logo.png";
 
   services: any[] = [];
@@ -20,19 +20,15 @@ import { Router } from '@angular/router';
     this.loadServices();
   }
 
- loadServices(): void {
-  this.services = JSON.parse(localStorage.getItem('services') || '[]'
-  );
-  console.log( this.services);
-}
-isAdminRoute(): boolean{
-  return this.router.url.includes('/admin') || this.router.url.includes('/login')
-}
-
-isSignUp(): boolean{
-  return this.router.url.includes('/signup')
-}
-isForgot(): boolean{
-  return this.router.url.includes('/forgot-password')
-}
+  loadServices(): void {
+    this.services = JSON.parse(localStorage.getItem('services') || '[]'
+    );
+    console.log(this.services);
+  }
+  isAdminRoute(): boolean {
+    return this.router.url.includes('/admin') || this.router.url.includes('/login') || this.router.url.includes('/signup') || this.router.url.includes('/forgot-password')
+  }
+  isUserRoute(): boolean {
+    return this.router.url.startsWith('/user');
+  }
 }

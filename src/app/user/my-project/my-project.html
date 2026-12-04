@@ -1,0 +1,205 @@
+<div class="container-fluid p-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>My Projects</h2>
+    </div>
+
+    <!-- Add Project Form -->
+    <div class="card shadow-sm p-4 mb-4">
+
+        <h4 class="mb-3">Add New Project</h4>
+
+        <form [formGroup]="projectForm" (ngSubmit)="saveProjects()">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Project Name</label>
+                    <input type="text" class="form-control" formControlName="name" placeholder="Enter project name">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Category</label>
+                    <input type="text" class="form-control" formControlName="category" placeholder="Web Development">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Date</label>
+                    <input type="Date" class="form-control" formControlName="date" placeholder="Web Development">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Project Image URL</label>
+                    <input type="text" class="form-control" formControlName="image" placeholder="Enter image URL">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Status</label>
+                    <select class="form-select" formControlName="status">
+                        <option value="">Select Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Project Complete (%)</label>
+                    <input type="number" class="form-control" formControlName="complete" min="0" max="100" (input)="projectForm.patchValue({
+      pending: 100 - (+projectForm.value.complete! || 0)
+    })">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Project Pending (%)</label>
+                    <input type="number" class="form-control" formControlName="pending" readonly>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-success me-2">
+                Save Project
+            </button>
+
+            <button type="button" class="btn btn-secondary" (click)="showForm = false">
+                Cancel
+            </button>
+
+        </form>
+    </div>
+
+    <!-- Project List -->
+    <div class="table-responsive mt-4">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-light">
+                <tr>
+                    <th>Image</th>
+                    <th>Project Name</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Complete</th>
+                    <th>Pending</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let project of projects">
+
+                    <td>
+                        <img *ngIf="project.image" [src]="project.image" width="65" height="50"
+                            style="object-fit: cover;">
+                    </td>
+
+                    <td>{{ project.name }}</td>
+
+                    <td>{{ project.category }}</td>
+
+
+
+                    <td>
+                        <span class="badge bg-primary">
+                            {{ project.status }}
+                        </span>
+                    </td>
+                    <td>{{ project.complete }}%</td>
+
+                    <td>{{ project.pending }}%</td>
+
+
+                    <td>
+                        <button class="btn btn-sm btn-primary me-2" (click)="editProject(project)">
+                            Edit
+                        </button>
+
+                        <button class="btn btn-sm btn-danger" (click)="deleteProject(project.id)">
+                            Delete
+                        </button>
+                    </td>
+
+                </tr>
+
+                <tr *ngIf="projects.length === 0">
+                    <td colspan="7" class="text-center text-muted">
+                        No Projects Available
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- edit form -->
+<div class="modal-backdrop-custom" *ngIf="showForm && isEdit">
+
+    <div class="edit-modal card shadow p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4>Edit Project</h4>
+
+            <button type="button" class="btn-close" (click)="closeForm()">✕</button>
+        </div>
+
+        <form [formGroup]="editForm" (ngSubmit)="updateFrom()">
+
+            <div class="mb-3">
+                <label class="form-label">Project Name</label>
+                <input type="text" class="form-control" formControlName="name">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+                <input type="text" class="form-control" formControlName="category">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Date</label>
+                <input type="date" class="form-control" formControlName="date">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Image URL</label>
+                <input type="text" class="form-control" formControlName="image">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Status</label>
+                <select class="form-select" formControlName="status">
+                    <option value="Active">Active</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+
+
+            <div class="mb-3">
+                <label class="form-label">Project Complete (%)</label>
+                <input type="number" class="form-control" formControlName="complete" min="0" max="100" (input)="editForm.patchValue({
+      pending: 100 - (+editForm.value.complete! || 0)
+    })">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Project Pending (%)</label>
+                <input type="number" class="form-control" formControlName="pending" readonly>
+            </div>
+
+            <button type="submit" class="btn btn-primary me-2">
+                Update Project
+            </button>
+
+            <button type="button" class="btn btn-secondary" (click)="closeForm()">
+                Cancel
+            </button>
+
+        </form>
+    </div>
+</div>

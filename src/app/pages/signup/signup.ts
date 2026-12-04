@@ -35,10 +35,6 @@ export class Signup {
   });
 
   submitForm() {
-    // if (this.signupForm.invalid) {
-    //   alert('Please fill all fields correctly!');
-    //   return;
-    // }
     if (this.signupForm.get('password')?.hasError('minlength')) {
   alert('Password must be at least 8 characters!');
   return;

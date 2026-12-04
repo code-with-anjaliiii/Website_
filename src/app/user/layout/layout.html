@@ -1,0 +1,85 @@
+
+<div class="container-fluid p-0">
+  <div class="d-flex min-vh-100">
+
+    <!-- Sidebar -->
+    <aside class="sidebar bg-dark text-white p-3 d-flex flex-column">
+
+      <div class="mb-4 border-bottom border-secondary pb-3">
+        <h4 class="fw-bold mb-1">SPACE SOFTECH</h4>
+        <small class="text-secondary">Customer Portal</small>
+      </div>
+
+      <div class="mb-4">
+        <small class="text-secondary fw-bold">MAIN MENU</small>
+
+        <nav class="nav flex-column mt-3 gap-2">
+
+          <a routerLink="/user/dashboard"
+             routerLinkActive="active"
+             class="nav-link text-white">
+            <i class="bi bi-speedometer2 me-2"></i>
+            Dashboard
+          </a>
+
+          <a routerLink="/user/enquiries"
+             routerLinkActive="active"
+             class="nav-link text-white">
+            <i class="bi bi-envelope me-2"></i>
+            My Enquiries
+          </a>
+
+          <a routerLink="/user/projects"
+             routerLinkActive="active"
+             class="nav-link text-white">
+            <i class="bi bi-folder me-2"></i>
+            My Projects
+          </a>
+
+          <a routerLink="/user/profile"
+             routerLinkActive="active"
+             class="nav-link text-white">
+            <i class="bi bi-person me-2"></i>
+            My Profile
+          </a>
+
+        </nav>
+      </div>
+
+      <div class="mt-auto border-top border-secondary pt-3">
+        <h6 class="mb-1">{{ userName }}</h6>
+        <small class="text-secondary">Customer Account</small>
+
+        <button class="btn btn-outline-danger btn-sm w-100 mt-3"
+                (click)="logout()">
+          <i class="bi bi-box-arrow-right me-2"></i>
+          Logout
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- Main Section -->
+    <main class="main-content flex-grow-1">
+
+      <!-- Navbar -->
+      <nav class="navbar bg-white shadow-sm px-4 py-3">
+        <div>
+          <h5 class="fw-bold mb-0">Customer Dashboard</h5>
+          <small class="text-muted">Welcome back, {{ userName }}!</small>
+        </div>
+
+        <div class="rounded-circle bg-primary text-white profile-icon">
+          {{ userName.charAt(0).toUpperCase() }}
+        </div>
+      </nav>
+
+      <!-- Dynamic Pages -->
+      <div class="p-4">
+        <router-outlet></router-outlet>
+      </div>
+
+    </main>
+
+  </div>
+</div>
